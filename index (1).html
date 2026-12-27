@@ -1,0 +1,169 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<style>body{margin:0}</style>
+<title>Krishna Pharmacy</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="claude:search" content="Website for Krishna Pharmacy, a medical shop. Visitors can write a medicine order and send it on WhatsApp, call or copy the phone number, and read about services and prescription rules. Deep peacock green with marigold accents.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700&family=Figtree:wght@400;500;700&display=swap">
+<style>
+/* Layout: split hero (promise + order slip), then bands: shelf, steps, services, FAQ, contact */
+:root{--bg:#f4f8f7;--surface:#fff;--ink:#0d2b2a;--muted:#4c6764;--line:#d3e2df;--brand:#0b5d57;--deep:#073f3c;--on-deep:#eefaf7;--gold:#f2b23a;--on-gold:#2a1c00;--foil:#c9d6d5;
+--display:"Fraunces",Georgia,serif;--body:"Figtree",system-ui,sans-serif}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#071918;--surface:#0e2625;--ink:#e6f4f1;--muted:#9dbab6;--line:#1e3f3d;--brand:#5fd0c0;--deep:#0b302e;--foil:#2b4a48;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#071918;--surface:#0e2625;--ink:#e6f4f1;--muted:#9dbab6;--line:#1e3f3d;--brand:#5fd0c0;--deep:#0b302e;--foil:#2b4a48;color-scheme:dark}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--ink);font:16px/1.6 var(--body);padding-bottom:76px}
+.wrap{max-width:1120px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+h1,h2,h3{font-family:var(--display);line-height:1.15;margin:0;text-wrap:balance}
+h2{font-size:clamp(1.8rem,4vw,2.6rem)}
+h3{font-size:1.2rem}
+p{margin:0}
+section{padding-block:72px;scroll-margin-top:64px}
+.lead{color:var(--muted);max-width:56ch;margin-top:12px}
+header{position:sticky;top:env(safe-area-inset-top,0px);z-index:11;background:var(--bg);border-bottom:1px solid var(--line)}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:12}
+.bar{display:flex;align-items:center;justify-content:space-between;gap:16px;padding-block:12px}
+.logo{display:flex;align-items:center;gap:10px;font:700 1.15rem var(--display);color:var(--ink);text-decoration:none}
+nav{display:flex;gap:24px}
+nav a{color:var(--muted);text-decoration:none;font-weight:500}
+nav a:hover{color:var(--brand)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:12px 22px;border-radius:999px;border:2px solid transparent;font:700 1rem var(--body);text-decoration:none;cursor:pointer}
+.gold{background:var(--gold);color:var(--on-gold)}
+.ghost{border-color:currentColor;color:inherit;background:transparent}
+.btn:hover{filter:brightness(1.07)}
+a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible,summary:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.hero{background:var(--deep);color:var(--on-deep)}
+.hero .wrap{display:grid;grid-template-columns:1.15fr .85fr;gap:48px;align-items:center;padding-block:72px}
+.hero .wrap>*{min-width:0}
+h1{font-size:clamp(2.4rem,6.2vw,4.4rem)}
+h1 em{font-style:normal;color:var(--gold)}
+.hero p{margin-top:20px;max-width:46ch;font-size:1.1rem;opacity:.9}
+.actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
+.num{margin-top:22px;display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.num strong{font:700 1.7rem var(--display);letter-spacing:.02em;user-select:all;font-variant-numeric:tabular-nums}
+.copy{background:transparent;color:inherit;border:1px solid currentColor;border-radius:8px;padding:4px 12px;font:500 .85rem var(--body);cursor:pointer}
+.slip{background:var(--surface);color:var(--ink);border-radius:6px 6px 18px 18px;border-top:8px solid var(--gold);padding:26px;box-shadow:0 24px 50px rgb(0 0 0/.3);display:grid;gap:14px}
+.slip .rx{display:flex;justify-content:space-between;align-items:baseline;border-bottom:2px dashed var(--line);padding-bottom:10px}
+.rx b{font:700 2.2rem var(--display);color:var(--brand)}
+label{display:grid;gap:5px;font-weight:700;font-size:.9rem}
+input,textarea,select{width:100%;font:400 1rem var(--body);padding:11px 12px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink)}
+.small{font-size:.85rem;color:var(--muted)}
+.shelf{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:36px}
+.item{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:22px}
+.item p{color:var(--muted);margin-top:6px}
+.strip{display:flex;gap:8px;background:var(--foil);border-radius:10px;padding:9px;width:max-content;margin-bottom:18px}
+.strip i{width:20px;height:20px;border-radius:50%;background:var(--brand);box-shadow:inset 3px 3px 5px rgb(255 255 255/.45)}
+.strip i:nth-child(n+3){background:var(--gold)}
+.band{background:var(--surface);border-block:1px solid var(--line)}
+ol{list-style:none;padding:0;margin:36px 0 0;display:grid;grid-template-columns:repeat(3,1fr);gap:28px;counter-reset:s}
+ol li{counter-increment:s;border-top:3px solid var(--brand);padding-top:16px}
+ol li::before{content:counter(s);font:700 2rem var(--display);color:var(--brand)}
+ol p{color:var(--muted)}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:48px}
+.two>*{min-width:0}
+.checks{padding:0;margin:24px 0 0;list-style:none}
+.checks li{padding:14px 0;border-bottom:1px solid var(--line)}
+details{border-bottom:1px solid var(--line);padding:16px 0}
+summary{font-weight:700;cursor:pointer}
+details p{color:var(--muted);margin-top:8px}
+.contact{background:var(--deep);color:var(--on-deep);text-align:center}
+.contact .actions,.contact .num{justify-content:center}
+footer{padding-block:28px;color:var(--muted);font-size:.9rem}
+.dock{position:fixed;left:0;right:0;bottom:0;display:none;gap:10px;padding:10px max(16px,env(safe-area-inset-right,0px)) calc(10px + env(safe-area-inset-bottom,0px)) max(16px,env(safe-area-inset-left,0px));background:var(--surface);border-top:1px solid var(--line);z-index:11}
+.dock .btn{flex:1}
+@media (max-width:860px){nav,.bar>.btn{display:none}.hero .wrap,.two,.shelf,ol{grid-template-columns:1fr}section{padding-block:52px}.dock{display:flex}}
+@media (min-width:861px){body{padding-bottom:0}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<header><div class="wrap bar">
+<a class="logo" href="#top"><svg width="34" height="34" viewBox="0 0 34 34" aria-hidden="true"><rect width="34" height="34" rx="9" fill="#0b5d57"/><path d="M13 7h8v6h6v8h-6v6h-8v-6H7v-8h6z" fill="#f2b23a"/></svg>Krishna Pharmacy</a>
+<nav><a href="#shelf">Products</a><a href="#how">How to order</a><a href="#services">Services</a><a href="#contact">Contact</a></nav>
+<a class="btn gold" href="tel:+919865743393">Call us</a>
+</div></header>
+
+<main id="top">
+<div class="hero"><div class="wrap">
+<div>
+<h1>Your medicines, <em>a message away.</em></h1>
+<p>Send Krishna Pharmacy your prescription or medicine list. We check what's in stock and tell you the price before you come in.</p>
+<div class="actions"><a class="btn gold" href="#order">Order on WhatsApp</a><a class="btn ghost" href="tel:+919865743393">Call the pharmacy</a></div>
+<div class="num"><strong>98657 43393</strong><button class="copy" type="button" data-copy="9865743393">Copy number</button></div>
+</div>
+<form class="slip" id="order">
+<div class="rx"><b>℞</b><span class="small">Order slip</span></div>
+<label for="n">Your name<input id="n" autocomplete="name"></label>
+<label for="m">Medicines and quantity<textarea id="m" rows="4" placeholder="Name, strength, number of strips"></textarea></label>
+<label for="w">How will you get it?<select id="w"><option>I will collect it</option><option>Please tell me if delivery is possible</option></select></label>
+<a class="btn gold" id="send" target="_blank" rel="noopener" href="https://wa.me/919865743393">Send on WhatsApp</a>
+<button class="btn ghost" type="button" id="cp">Copy order text</button>
+<p class="small">For prescription medicines, attach a photo of the prescription in the chat.</p>
+</form>
+</div></div>
+
+<section id="shelf"><div class="wrap">
+<h2>What you can ask us for</h2>
+<p class="lead">If you can't find it here, send the name and we'll check.</p>
+<div class="shelf">
+<div class="item"><div class="strip" aria-hidden="true"><i></i><i></i><i></i><i></i></div><h3>Prescription medicines</h3><p>Dispensed against a valid prescription from your doctor.</p></div>
+<div class="item"><div class="strip" aria-hidden="true"><i></i><i></i><i></i><i></i></div><h3>Everyday health</h3><p>Common over-the-counter remedies, ORS and first-aid supplies.</p></div>
+<div class="item"><div class="strip" aria-hidden="true"><i></i><i></i><i></i><i></i></div><h3>Diabetes and BP care</h3><p>Test strips, monitors and your regular monthly medicines.</p></div>
+<div class="item"><div class="strip" aria-hidden="true"><i></i><i></i><i></i><i></i></div><h3>Mother and baby</h3><p>Diapers, baby care and feeding essentials.</p></div>
+<div class="item"><div class="strip" aria-hidden="true"><i></i><i></i><i></i><i></i></div><h3>Vitamins and nutrition</h3><p>Supplements and nutrition powders.</p></div>
+<div class="item"><div class="strip" aria-hidden="true"><i></i><i></i><i></i><i></i></div><h3>Personal care</h3><p>Skin, hair, oral care and hygiene products.</p></div>
+</div></div></section>
+
+<section class="band" id="how"><div class="wrap">
+<h2>Order in three steps</h2>
+<ol>
+<li><h3>Send your list</h3><p>Fill in the order slip or WhatsApp a photo of your prescription.</p></li>
+<li><h3>We confirm</h3><p>We reply with availability and the total price.</p></li>
+<li><h3>Collect your order</h3><p>Pick it up at the counter, or ask us about delivery near you.</p></li>
+</ol>
+</div></section>
+
+<section id="services"><div class="wrap two">
+<div><h2>Care at the counter</h2>
+<ul class="checks">
+<li><h3>Help reading your dosage</h3><span class="small">Ask us when and how to take what your doctor prescribed.</span></li>
+<li><h3>Monthly refills</h3><span class="small">Message us a few days early so your regular medicines are ready.</span></li>
+<li><h3>Stock check by phone</h3><span class="small">Call before you travel.</span></li>
+</ul></div>
+<div><h2>Common questions</h2>
+<div style="margin-top:24px">
+<details><summary>Do I need a prescription?</summary><p>Yes, for prescription-only medicines. Keep the original ready to show.</p></details>
+<details><summary>Can you give a substitute brand?</summary><p>Ask our pharmacist. Check with your doctor before switching a prescribed medicine.</p></details>
+<details><summary>What about emergencies?</summary><p>Do not wait for a message reply. Call 108 for an ambulance or go to the nearest hospital.</p></details>
+</div></div>
+</div></section>
+
+<section class="contact" id="contact"><div class="wrap">
+<h2>Talk to Krishna Pharmacy</h2>
+<div class="num"><strong>98657 43393</strong><button class="copy" type="button" data-copy="9865743393">Copy number</button></div>
+<div class="actions"><a class="btn gold" href="tel:+919865743393">Call now</a><a class="btn ghost" href="https://wa.me/919865743393" target="_blank" rel="noopener">Chat on WhatsApp</a></div>
+</div></section>
+</main>
+<footer><div class="wrap">Krishna Pharmacy · 98657 43393</div></footer>
+<div class="dock"><a class="btn gold" href="tel:+919865743393">Call</a><a class="btn ghost" href="#order">Order</a></div>
+
+<script>
+const $=id=>document.getElementById(id);
+const text=()=>`Hello Krishna Pharmacy,\nName: ${$('n').value.trim()}\nMedicines:\n${$('m').value.trim()}\n${$('w').value}`;
+const sync=()=>$('send').href='https://wa.me/919865743393?text='+encodeURIComponent(text());
+$('order').addEventListener('input',sync);
+$('order').addEventListener('change',sync);
+$('order').addEventListener('submit',e=>e.preventDefault());
+sync();
+function copy(t,b){const old=b.textContent;const done=m=>{b.textContent=m;setTimeout(()=>b.textContent=old,1800)};
+navigator.clipboard?navigator.clipboard.writeText(t).then(()=>done('Copied'),()=>done('Select and copy manually')):done('Select and copy manually')}
+document.querySelectorAll('[data-copy]').forEach(b=>b.onclick=()=>copy(b.dataset.copy,b));
+$('cp').onclick=e=>copy(text(),e.target);
+</script>
+</body>
+</html>
